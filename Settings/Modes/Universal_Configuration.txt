@@ -1,0 +1,24 @@
+[Universal Settings]
+Next Level=0
+Return To Lobby=1
+Using Mode Configurations=0
+
+[Webhook Settings]
+Webhook Enabled=0
+Webhook URL=
+Webhook Logs Enabled=0
+
+[Private Server Settings]
+Private Server Enabled=0
+Private Server URL=
+
+[Story Settings]
+Story Difficulty=Normal
+
+[Ability Configuration]
+Profile=1
+Ability Priority=2
+
+[Auto Settings]
+Auto Next=1
+Auto Replay=1

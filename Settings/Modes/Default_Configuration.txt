@@ -1,0 +1,27 @@
+[Unit Settings]
+Enabled1=1
+Enabled2=1
+Enabled3=1
+Enabled4=1
+Enabled5=1
+Enabled6=1
+Priority1=1
+Priority2=2
+Priority3=3
+Priority4=4
+Priority5=5
+Priority6=6
+
+[Auto Ability Settings]
+AutoAbility=1
+AutoAbilityTimer=10
+
+[Upgrade Settings]
+
+[Unit Settings]
+Nuke Enabled=0
+Nuke Slot=1
+Nuke Coords=282,291
+Nuke At Specific Wave=0
+Nuke Wave=3
+Nuke Delay=60

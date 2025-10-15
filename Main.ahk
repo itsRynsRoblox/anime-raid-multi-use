@@ -1,0 +1,35 @@
+﻿#Requires AutoHotkey v2.0
+#SingleInstance Force
+SendMode "Event"
+
+global scriptInitialized := false
+
+; === Testing and Debugging ===
+#Include %A_ScriptDir%/lib/Toggles.ahk
+
+; === Main Script ===
+#Include %A_ScriptDir%/lib/GUI.ahk
+#Include %A_ScriptDir%/lib/GameMango.ahk
+
+; === Saving and Loading Configs ===
+#Include %A_ScriptDir%/lib/Config.ahk
+
+; === Tool Libraries ===
+#Include %A_ScriptDir%/lib/Tools/FindText.ahk
+#Include %A_ScriptDir%/lib/Tools/Image.ahk
+#Include %A_ScriptDir%\Lib\OCR-main\Lib\OCR.ahk
+
+; === Game Modes ===
+#Include %A_ScriptDir%/lib/Modes/Story.ahk
+
+; === Limited Time Game Modes ===
+
+; === Core Mechanics ===
+#Include %A_ScriptDir%/lib/Functions/Functions.ahk
+#Include %A_ScriptDir%/lib/Functions/AbilityManager.ahk
+#Include %A_ScriptDir%/lib/Functions/NukeManager.ahk
+
+; === Webhook Integration ===
+#Include %A_ScriptDir%/lib/WebhookSettings.ahk
+
+global scriptInitialized := true
