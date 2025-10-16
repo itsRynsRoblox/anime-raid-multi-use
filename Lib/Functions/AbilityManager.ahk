@@ -85,13 +85,16 @@ GetAbilityPriority() {
 }
 
 UnitAbilityPoints() {
+    spacing := 60
+    baseX := 245
+    baseY := 585
 
     return Map(
-        1, { x: 285, y: 555 },
-        2, { x: 345, y: 555 },
-        3, { x: 405, y: 555 },
-        4, { x: 465, y: 555 },
-        5, { x: 525, y: 555 },
-        6, { x: 585, y: 555 }
+        1, { x: baseX, y: baseY },
+        2, { x: baseX + spacing, y: baseY },
+        3, { x: baseX + (2 * spacing), y: baseY },
+        4, { x: baseX + (3 * spacing), y: baseY },
+        5, { x: baseX + (4 * spacing), y: baseY },
+        6, { x: baseX + (5 * spacing), y: baseY }
     )
 }

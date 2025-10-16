@@ -324,13 +324,7 @@ RotateCameraAngle() {
 }
 
 CloseLobbyPopups() {
-    Send("{Tab}") ; Close any open popups
-    FixClick(623, 147) ; Update UI
-    Sleep(500)
-    FixClick(400,340)
-    Sleep(500)
-    FixClick(400,390)
-
+    FixClick(573, 100) ; close leaderboard
 }
 
 ClickUnit(slot) {
@@ -539,14 +533,14 @@ SetCoordModeTracked(mode) {
 }
 
 OpenTeleportMenu() {
-    FixClick(25, 280) ; Open teleport menu
-    Sleep 500
+    FixClick(33, 314) ; Open teleport menu
+    Sleep(500)
 }
 
 TeleportTo(mode) {
     switch mode {
         case "Story":
-            FixClick(400, 325) ; Click on Story
+            FixClick(410, 360) ; Click on Story
         default:
             AddToLog("Invalid teleport mode specified")
     }

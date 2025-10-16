@@ -1,7 +1,8 @@
 ﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
 SendMode "Event"
-
+CoordMode("Mouse", "Window")
+CoordMode("Pixel", "Window")
 global scriptInitialized := false
 
 ; === Testing and Debugging ===

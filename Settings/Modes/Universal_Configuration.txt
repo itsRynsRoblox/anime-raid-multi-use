@@ -13,12 +13,12 @@ Private Server Enabled=0
 Private Server URL=
 
 [Story Settings]
-Story Difficulty=Normal
+Story Difficulty=1
 
 [Ability Configuration]
 Profile=1
 Ability Priority=2
 
 [Auto Settings]
-Auto Next=1
-Auto Replay=1
+Auto Next=0
+Auto Replay=0

@@ -172,6 +172,7 @@ LoadUniversalSettings() {
             case "Ability Priority": AbilityPriority.Value := value
             case "Auto Next": AutoNext.Value := value
             case "Auto Replay": AutoRetry.Value := value
+            case "Story Difficulty": StoryDifficulty.Value := value
         }
     }
 }
@@ -198,7 +199,7 @@ SaveUniversalSettings() {
         content .= "`nPrivate Server URL=" PrivateServerURLBox.Text
 
         content .= "`n`n[Story Settings]"
-        content .= "`nStory Difficulty=" StoryDifficulty.Text
+        content .= "`nStory Difficulty=" StoryDifficulty.Value
 
         content .= "`n`n[Ability Configuration]"
         content .= "`nProfile=" ConfigurationProfile.Value

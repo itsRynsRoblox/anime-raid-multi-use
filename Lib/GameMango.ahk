@@ -10,7 +10,7 @@ Hotkey(F3Key, (*) => Reload())
 Hotkey(F4Key, (*) => TogglePause())
 
 F5:: {
-
+    Reconnect()
 }
 
 F6:: {
@@ -101,8 +101,10 @@ HandleDefaultEnd() {
         if (AutoNext.Value) {
             AddToLog("[Info] Auto Next enabled, waiting...")
         } else {
-            AddToLog("[Info] Game over, starting next level")
-            ClickNextLevel()
+            if (NextLevelBox.Value) {
+                AddToLog("[Info] Game over, starting next level")
+                ClickNextLevel()
+            }
         }
     }
     if (AutoRetry.Value) {
@@ -150,7 +152,8 @@ MonitorStage() {
         stageEndTime := A_TickCount
         stageLength := FormatStageTime(stageEndTime - stageStartTime)
         result := false
-        if (GetPixel(0xFFF8DC, 400, 135, 2, 2, 5)) {
+        Sleep (1500)
+        if (GetPixel(0xFFF8DC, 405, 170, 2, 2, 5)) {
             result := true
         }
 
@@ -209,6 +212,10 @@ StartContent(mapName, actName, getMapFunc, getActFunc, mapScrollMousePos, actScr
         Scroll(10, 'WheelUp', 250)
     }
 
+    if (StoryDifficulty.Text = "Infinite") {
+        return true
+    }
+
     ; Get the act
     Act := getActFunc.Call(actName)
     if !Act {
@@ -231,9 +238,9 @@ StartContent(mapName, actName, getMapFunc, getActFunc, mapScrollMousePos, actScr
 
 PlayHere(mode := "Story") {
     if (mode = "Story") {
-        FixClick(575, 440)
+        FixClick(582, 472)
         Sleep (500)
-        FixClick(645, 375)
+        FixClick(653, 408)
         Sleep (300)
     }
 }
@@ -273,7 +280,7 @@ BasicSetup(usedButton := false) {
     CloseChat()
     Sleep 300
 
-    FixClick(487, 72) ; Closes Player leaderboard
+    FixClick(649, 103) ; Closes Player leaderboard
     Sleep 300
 
     if (!usedButton) {
@@ -341,7 +348,7 @@ Reconnect(testing := false) {
             if (WinExist(rblxID)) {
                 WinActivate(rblxID)
             }
-            if (ok := FindText(&X, &Y, 3, 602, 35, 628,, 0, 0, LobbySettings)) {
+            if (ok := FindText(&X, &Y, 3, 602, 35, 628, 0, 0, LobbySettings)) {
                 AddToLog("[Info] Reconnected Successfully!")
                 return StartSelectedMode()
             } else {
@@ -376,7 +383,6 @@ StartedGame() {
 }
 
 StartSelectedMode() {
-
     if (ModeDropdown.Text != "Custom") {
         CloseLobbyPopups()
     }
@@ -434,11 +440,14 @@ ClickReturnToLobby() {
 
 ClickReplay(testing := false) {
     while CheckForXp() {
-        pixelChecks := [{ color: 0x222B42, x: 644, y: 502 }]
+        pixelChecks := [{ color: 0x20253E, x: 680, y: 535 }]
 
         for pixel in pixelChecks {
             if GetPixel(pixel.color, pixel.x, pixel.y, 4, 4, 20) {
                 FixClick(pixel.x, pixel.y, (testing ? "Right" : "Left"))
+                if (testing) {
+                    Sleep(1500)
+                }
             }
         }
     }
@@ -446,11 +455,14 @@ ClickReplay(testing := false) {
 
 ClickNextLevel(testing := false) {
     while CheckForXp() {
-        pixelChecks := [{ color: 0x1D3A22, x: 585, y: 502 }]
+        pixelChecks := [{ color: 0x1D3A22, x: 590, y: 535 }]
 
         for pixel in pixelChecks {
             if GetPixel(pixel.color, pixel.x, pixel.y, 4, 4, 20) {
                 FixClick(pixel.x, pixel.y, (testing ? "Right" : "Left"))
+                if (testing) {
+                    Sleep(1500)
+                }
             }
         }
     }
@@ -530,7 +542,7 @@ StartsInLobby(ModeName) {
 
 isMenuOpen(name := "") {
     if (name = "Story") {
-        return FindText(&X, &Y, 529, 460, 628, 483, 0.20, 0.20, StorySelectButton)
+        return FindText(&X, &Y, 529, 460, 625, 491, 0.20, 0.20, StorySelectButton)
     }
     else if (name = "End Screen") {
         return FindText(&X, &Y, 225, 217, 356, 246, 0.20, 0.20, Results)
